@@ -1,0 +1,106 @@
+/* นำเข้า Font น่ารักๆ (Kanit) */
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+/* ตั้งค่าพื้นฐาน */
+.home-container {
+  font-family: 'Itim', sans-serif;
+  background-color: #fff9c4; /* สีพื้นหลังเหลืองอ่อน (ส่วนล่าง) */
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden; /* กันหน้าจอเลื่อนซ้ายขวาเกิน */
+}
+
+/* --- Navbar (แถบสีเหลืองเข้มด้านบน) --- */
+.navbar {
+  background-color: #ffca28; /* สีเหลืองเข้ม */
+  padding: 0.5px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+
+}
+
+.logo .icon {
+  font-size: 60px; /* ใส่เลข 60 ลงไปครับ */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* แก้ gap เป็น 15px ด้วยครับ จะได้ชิดกัน */
+}
+
+.logo .brand-name {
+  font-family: 'Itim', sans-serif; /* ใช้ฟอนต์ Kanit เพื่อความมน */
+  font-size: 32px;        /* ปรับให้ใหญ่ขึ้นอีกนิดเพื่อให้เห็นความหนาชัดเจน */
+  font-weight: 900;       /* 900 คือหนาที่สุด (Extra Bold/Black) */
+  color: #00000000;         /* สีดำสนิท */
+  letter-spacing: 1.5px;  /* เว้นระยะห่างตัวอักษรนิดหน่อยให้อ่านง่าย */
+  text-transform: uppercase; /* บังคับเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+  
+  /* เพิ่มเงาฟุ้งๆ สีดำจางๆ ด้านหลัง เพื่อให้เหมือนในรูป */
+  text-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25);
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 50px; /* ระยะห่างระหว่างเมนู */
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+  /* ทำขอบขาวให้ตัวหนังสือเมนู */
+  text-shadow: 2px 2px 0 #fff;
+}
+
+/* --- Hero Section (ส่วนเนื้อหา) --- */
+.hero {
+  display: flex;
+  justify-content: space-between; /* จัดซ้ายขวาให้ห่างกัน */
+  align-items: center; /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+  padding: 60px 100px;
+  height: calc(100vh - 80px); /* ความสูงเต็มจอ ลบความสูง navbar */
+}
+
+.hero-text h1 {
+  font-size: 80px; /* ขนาดตัวอักษรใหญ่ */
+  font-weight: 900;
+  line-height: 1.4;
+  color: #000;
+  margin: 0;
+  
+  /* --- เทคนิคทำขอบขาวหนาๆ แบบสติกเกอร์ (สำคัญ!) --- */
+  text-shadow: 
+    3px 3px 0 #fff, -3px -3px 0 #fff, 
+    3px -3px 0 #fff, -3px 3px 0 #fff,
+    3px 0 0 #fff, -3px 0 0 #fff, 
+    0 3px 0 #fff, 0 -3px 0 #fff,
+    4px 4px 10px rgba(0,0,0,0.15); /* เงาจางๆ ด้านหลัง */
+}
+
+.hero-image img {
+  max-width: 700px; /* กำหนดขนาดรูป */
+  height: auto;
+  object-fit: contain;
+  /* ถ้าอยากให้รูปดูลอยๆ มีเงาหน่อย ให้เปิดบรรทัดล่างนี้ครับ */
+  /* filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); */
+}
+
+/* --- ปรับแต่งสำหรับมือถือ (Optional) --- */
+@media (max-width: 768px) {
+  .navbar { padding: 15px 20px; }
+  .hero { 
+    flex-direction: column; /* เรียงลงมาแนวตั้ง */
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .hero-text h1 { font-size: 40px; margin-bottom: 30px; }
+  .hero-image img { max-width: 80%; }
+  .menu { display: none; /* ซ่อนเมนูในมือถือไปก่อน */ }
+}

@@ -1,0 +1,160 @@
+/* นำเข้าฟอนต์ Kanit */
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home-container {
+  font-family: 'Itim', sans-serif;
+  background-color: #fff9c4; /* พื้นหลังสีเหลืองอ่อน */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Navbar --- */
+.navbar {
+  background-color: #ffca28;
+  padding: 0px 50px 20px 50px; /* ปรับระยะให้พอดี */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 5px solid #fff; /* ขอบขาวด้านล่าง */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.logo .icon { font-size: 50px; }
+.logo .brand-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: #000;
+  letter-spacing: 1px;
+  text-shadow: 0px 3px 5px rgba(0,0,0,0.2);
+}
+
+.menu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.menu li {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  text-shadow: 2px 2px 0 #fff; /* ขอบขาวตัวหนังสือเมนู */
+  cursor: pointer;
+}
+
+/* --- Search Section (ช่องค้นหา) --- */
+.search-section {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.search-bar {
+  background: #fff;
+  width: 80%;
+  max-width: 800px;
+  border-radius: 50px; /* ขอบมนโค้ง */
+  padding: 10px 25px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 18px;
+  font-family: 'Kanit', sans-serif;
+  color: #aaa;
+}
+
+.search-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+/* --- Content Card (กล่องสีขาวใหญ่) --- */
+.content-card {
+  background: #fff;
+  margin: 0 auto 50px auto; /* จัดกึ่งกลาง และเว้นล่าง */
+  width: 80%;
+  max-width: 900px;
+  border-radius: 40px; /* มุมโค้งมน */
+  padding: 40px 60px;
+  position: relative; /* เพื่อให้จัดตำแหน่งรูปภาพได้ง่าย */
+  min-height: 400px; /* ความสูงขั้นต่ำ */
+  display: flex;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #000;
+  margin-bottom: 30px;
+  /* ขอบขาวตัวหนังสือ */
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 
+               2px -2px 0 #fff, -2px 2px 0 #fff,
+               3px 3px 5px rgba(0,0,0,0.1);
+}
+
+/* --- Comments (รายการความคิดเห็น) --- */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 60%; /* ให้กินพื้นที่แค่ 60% กันที่ให้รูปทางขวา */
+}
+
+.comment-item {
+  background-color: #ffe082; /* สีพื้นหลังแคปซูล (เหลืองเข้มกว่าพื้นหลังหลักนิดนึง) */
+  border-radius: 50px;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-icon {
+  font-size: 30px; /* ขนาดไอคอนคน */
+}
+
+.comment-text strong {
+  display: block;
+  font-size: 18px;
+  color: #000;
+}
+.comment-text p {
+  font-size: 16px;
+  color: #333;
+  margin: 0;
+}
+
+/* --- Image (รูปหมาแมว) --- */
+.card-image {
+}
+
+.card-image img {
+  width: 300px;
+}
+
+/* Responsive มือถือ */
+@media (max-width: 768px) {
+  .comments-list { max-width: 100%; }
+  .card-image { 
+    position: static; /* เลิกใช้ absolute */
+    width: 80%; 
+    margin: 20px auto 0 auto; 
+  }
+}
